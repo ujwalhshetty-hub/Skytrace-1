@@ -1,0 +1,6 @@
+{
+  "name": "SkyTrace",
+  "description": "An AI-powered astronomy exploration, sky observation, astrophotography, and scientific research platform.",
+  "requestFramePermissions": ["geolocation", "camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

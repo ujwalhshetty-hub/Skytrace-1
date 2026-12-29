@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#141E3C"/>
+      <stop offset="100%" stop-color="#05070F"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <radialGradient id="planet" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="176" stroke="url(#ring)" stroke-width="6" stroke-opacity="0.35" stroke-dasharray="14 10"/>
+  <ellipse cx="256" cy="256" rx="188" ry="62" transform="rotate(-24 256 256)" stroke="url(#ring)" stroke-width="14"/>
+  <circle cx="256" cy="256" r="76" fill="url(#planet)"/>
+  <path d="M188 232C218 205 280 198 324 226" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" stroke-opacity="0.5"/>
+  <circle cx="386" cy="184" r="14" fill="#38BDF8"/>
+  <circle cx="132" cy="316" r="8" fill="#C084FC"/>
+</svg>

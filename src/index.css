@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-serif-hero: 'Playfair Display', Georgia, Cambria, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #040610;
+    color: #e8eefc;
+    letter-spacing: 0.01em;
+    overflow-x: clip;
+    overflow-y: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #040610;
+    color: #e8eefc;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  button,
+  [role="button"],
+  select,
+  input[type="range"] {
+    cursor: pointer;
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  button:active:not(:disabled),
+  [role="button"]:active {
+    transform: scale(0.985);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.75);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-serif-hero {
+    font-family: var(--font-serif-hero);
+    text-wrap: balance;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sky-panel {
+  background: linear-gradient(155deg, rgba(11, 18, 44, 0.88) 0%, rgba(6, 10, 26, 0.94) 100%);
+  border: 1px solid rgba(110, 145, 255, 0.24);
+  box-shadow:
+    0 14px 32px -18px rgba(2, 6, 20, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.sky-pill {
+  background: linear-gradient(155deg, rgba(14, 22, 54, 0.9) 0%, rgba(7, 11, 30, 0.95) 100%);
+  border: 1px solid rgba(110, 145, 255, 0.28);
+  box-shadow:
+    0 6px 18px -8px rgba(2, 6, 20, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.sky-ai-card {
+  background: linear-gradient(135deg, rgba(20, 20, 62, 0.92) 0%, rgba(42, 15, 92, 0.94) 55%, rgba(12, 15, 42, 0.96) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  box-shadow:
+    0 0 24px -8px rgba(139, 92, 246, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.sky-panel-interactive {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+}
+
+.sky-panel-interactive:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 6, 16, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+@keyframes viewEnterFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnterFade 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpinSlow 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-float-portal {
+  animation: floatSlow 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes introPhotoDrift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes introLogoReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(1.03);
+  }
+}
+
+@keyframes introProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-intro-photo {
+  animation: introPhotoDrift 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.animate-intro-logo {
+  animation: introLogoReveal 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-intro-progress {
+  animation: introProgressFill 2s linear forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-portal,
+  .animate-view-enter,
+  .animate-intro-photo,
+  .animate-intro-logo,
+  .animate-intro-progress {
+    animation: none;
+  }
+}
+
+/* True red night-vision mode: preserves cyan/blue UI legibility via grayscale-first
+   luminance mapping, then strips green & blue channels via multiplicative crimson layer. */
+html.night-vision-mode,
+html.night-vision-mode body {
+  background-color: #050000;
+}
+
+.night-vision-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  backdrop-filter: grayscale(1) brightness(0.84) contrast(1.12);
+  -webkit-backdrop-filter: grayscale(1) brightness(0.84) contrast(1.12);
+}
+
+.night-vision-tint {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-color: #e61212;
+  mix-blend-mode: multiply;
+}
+
